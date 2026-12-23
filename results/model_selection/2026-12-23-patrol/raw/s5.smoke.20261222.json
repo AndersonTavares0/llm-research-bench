@@ -1,0 +1,59 @@
+{
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I'll check the storage status for the local-lvm storage.",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_storage_status",
+        "arguments": "{\"storage\":\"local-lvm\"}"
+       },
+       "id": "73xFnlqEsHZTIxZDhFiKef4NhDZyMqKz"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1798017461,
+  "model": "candidate-slot-1",
+  "system_fingerprint": "b12033-785322d17",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 43,
+   "prompt_tokens": 276,
+   "total_tokens": 319,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "id": "chatcmpl-implZ7ibKnieMSNwtLOQR9h3j6zcVB1J",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 276,
+   "prompt_ms": 11571.416,
+   "prompt_per_token_ms": 41.92542028985507,
+   "prompt_per_second": 23.851877765003003,
+   "predicted_n": 43,
+   "predicted_ms": 3699.301,
+   "predicted_per_token_ms": 88.07859523809523,
+   "predicted_per_second": 11.353496241587262
+  }
+ },
+ "load_and_answer_secs": 60.5,
+ "vram_mib": 3155,
+ "mem": {
+  "cur": 2499,
+  "anon": 530,
+  "pgmajfault": 15360,
+  "psi": [
+   "some avg10=0.65 avg60=2.55 avg300=0.91 total=3262704",
+   "full avg10=0.65 avg60=2.55 avg300=0.91 total=3262681"
+  ]
+ }
+}
