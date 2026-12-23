@@ -1,0 +1,60 @@
+{
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "reasoning_content": "The user is asking about the storage usage of a specific storage type called \"local-lvm\". I need to use the get_storage_status function with the storage parameter set to \"local-lvm\" as specified in the function description.\n\nLet me call this function to get the current storage status.",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_storage_status",
+        "arguments": "{\"storage\":\"local-lvm\"}"
+       },
+       "id": "Rz0SIygGX47mL8Yo6HtLr0eTOLeKTcpk"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1798007717,
+  "model": "candidate-slot-1",
+  "system_fingerprint": "b12033-785322d17",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 75,
+   "prompt_tokens": 81,
+   "total_tokens": 156,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "id": "chatcmpl-Z8egs1U0950XvbnkYB5MpTFjktvfocYD",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 81,
+   "prompt_ms": 2180.739,
+   "prompt_per_token_ms": 26.922703703703704,
+   "prompt_per_second": 37.143372040395484,
+   "predicted_n": 75,
+   "predicted_ms": 3394.9,
+   "predicted_per_token_ms": 45.877027027027026,
+   "predicted_per_second": 21.797401985330936
+  }
+ },
+ "load_and_answer_secs": 33.4,
+ "vram_mib": 1807,
+ "mem": {
+  "cur": 2124,
+  "anon": 453,
+  "pgmajfault": 9856,
+  "psi": [
+   "some avg10=0.22 avg60=0.37 avg300=0.11 total=375164",
+   "full avg10=0.22 avg60=0.37 avg300=0.11 total=375164"
+  ]
+ }
+}

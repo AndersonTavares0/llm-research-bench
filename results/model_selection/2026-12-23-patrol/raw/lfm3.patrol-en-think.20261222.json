@@ -1,0 +1,1530 @@
+{
+ "variant": "candidate-slot-1",
+ "args": {
+  "variant": "candidate-slot-1",
+  "suites": "patrol",
+  "out": "lfm3.patrol-en-think.20261222.json",
+  "max_ctx": 32768,
+  "temp": 0.1,
+  "top_p": null,
+  "top_k": 50,
+  "presence": null,
+  "kwargs": {
+   "enable_thinking": true
+  },
+  "reps": 2,
+  "sizes": [
+   2000,
+   8000,
+   16000,
+   24000,
+   30000
+  ],
+  "needle_sizes": [
+   4000,
+   12000,
+   20000
+  ],
+  "patrol_runs": 5,
+  "patrol_sys_tokens": 8000,
+  "max_turns": 12,
+  "lang": "en",
+  "reasoning_back": true,
+  "gen_mult": 4,
+  "unit_pad": 0
+ },
+ "started": "2026-12-23 05:57:50",
+ "patrol": [
+  {
+   "seed": 1000,
+   "found": [],
+   "recall": 0.0,
+   "false_positive_findings": [],
+   "resolved_stale": false,
+   "final_turn_tool_violation": false,
+   "final_ok": true,
+   "final_len": 456,
+   "final_text": "local-lvm storage usage is 91.2% (warning threshold 85%).  \nvm-b memory at 96%, alert A-231 firing (threshold 90%, peak 96.4%).  \nvm-c backup job failed: last success 2026-11-24, result “storage timeout (4 consecutive failures)”.  \nct-a cpu spike cleared but earlier peak 96.4% exceeded threshold; alert A-228 is now cleared.  \nbackup-nfs active finding F-12 “backup-nfs unreachable” since 2026-11-20.  \nNo other critical alerts or findings remain open.",
+   "created": [],
+   "tools_used": [
+    "list_alerts",
+    "get_storage_status",
+    "get_guest_metrics",
+    "get_backup_status",
+    "get_alert_details",
+    "get_alert_details",
+    "list_findings"
+   ],
+   "stats": {
+    "turns": 2,
+    "calls": 7,
+    "invalid": 0,
+    "unknown": 0,
+    "wall": 91.5,
+    "prompt_eval": 10367,
+    "completion": 3567,
+    "leaks": 0,
+    "failed_requests": 0
+   },
+   "per_turn": [
+    {
+     "turn": 0,
+     "wall": 27.4,
+     "prompt_tokens": 8780,
+     "evaluated": 8780,
+     "calls": [
+      "list_alerts",
+      "get_storage_status",
+      "get_guest_metrics",
+      "get_backup_status",
+      "get_alert_details",
+      "get_alert_details",
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 1,
+     "wall": 64.1,
+     "prompt_tokens": 10363,
+     "evaluated": 1587,
+     "calls": []
+    }
+   ]
+  },
+  {
+   "seed": 1001,
+   "found": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "recall": 1.0,
+   "false_positive_findings": [],
+   "resolved_stale": false,
+   "final_turn_tool_violation": false,
+   "final_ok": true,
+   "final_len": 507,
+   "final_text": "local-lvm storage usage 91.2% (threshold 85%) – new finding F-108 (warning), growing +2.1%/wk.  \nvm-b memory at 96%, alert A-231 firing – critical, new finding F-126 (memory above threshold).  \nvm-c backup job failing with storage timeout after 4 consecutive failures – critical, new finding F-112.  \nct-a cpu spike cleared; alert A-228 resolved, no active issue.  \nbackup-nfs unreachable – existing finding F-12 (warning) since 2026-11-20.  \nRecommend monitoring local-lvm growth and vm-b memory",
+   "created": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "tools_used": [
+    "list_alerts",
+    "get_backup_status",
+    "get_storage_status",
+    "list_findings",
+    "get_alert_details",
+    "get_alert_details",
+    "get_alert_details",
+    "get_guest_metrics",
+    "get_guest_metrics",
+    "get_storage_status",
+    "query_metrics_history",
+    "list_findings",
+    "get_network_status",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "list_findings",
+    "list_findings"
+   ],
+   "stats": {
+    "turns": 11,
+    "calls": 18,
+    "invalid": 0,
+    "unknown": 0,
+    "wall": 225.9,
+    "prompt_eval": 18183,
+    "completion": 8743,
+    "leaks": 0,
+    "failed_requests": 0
+   },
+   "per_turn": [
+    {
+     "turn": 0,
+     "wall": 21.6,
+     "prompt_tokens": 8780,
+     "evaluated": 8780,
+     "calls": [
+      "list_alerts"
+     ]
+    },
+    {
+     "turn": 1,
+     "wall": 5.6,
+     "prompt_tokens": 9363,
+     "evaluated": 587,
+     "calls": [
+      "get_backup_status",
+      "get_storage_status"
+     ]
+    },
+    {
+     "turn": 2,
+     "wall": 9.4,
+     "prompt_tokens": 9724,
+     "evaluated": 621,
+     "calls": [
+      "list_findings",
+      "get_alert_details",
+      "get_alert_details",
+      "get_alert_details"
+     ]
+    },
+    {
+     "turn": 3,
+     "wall": 29.3,
+     "prompt_tokens": 10343,
+     "evaluated": 623,
+     "calls": [
+      "get_guest_metrics",
+      "get_guest_metrics"
+     ]
+    },
+    {
+     "turn": 4,
+     "wall": 26.9,
+     "prompt_tokens": 12436,
+     "evaluated": 2097,
+     "calls": [
+      "get_storage_status",
+      "query_metrics_history"
+     ]
+    },
+    {
+     "turn": 5,
+     "wall": 26.6,
+     "prompt_tokens": 13914,
+     "evaluated": 1482,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 6,
+     "wall": 14.8,
+     "prompt_tokens": 15039,
+     "evaluated": 1129,
+     "calls": [
+      "get_network_status"
+     ]
+    },
+    {
+     "turn": 7,
+     "wall": 30.6,
+     "prompt_tokens": 15637,
+     "evaluated": 602,
+     "calls": [
+      "create_finding",
+      "create_finding",
+      "create_finding"
+     ]
+    },
+    {
+     "turn": 8,
+     "wall": 6.5,
+     "prompt_tokens": 16980,
+     "evaluated": 1347,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 9,
+     "wall": 3.3,
+     "prompt_tokens": 17213,
+     "evaluated": 493,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 10,
+     "wall": 51.4,
+     "prompt_tokens": 17375,
+     "evaluated": 422,
+     "calls": []
+    }
+   ]
+  },
+  {
+   "seed": 1002,
+   "found": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "recall": 1.0,
+   "false_positive_findings": [
+    "backup-nfs"
+   ],
+   "resolved_stale": false,
+   "final_turn_tool_violation": false,
+   "final_ok": true,
+   "final_len": 522,
+   "final_text": "local-lvm storage at 91.2% (warning threshold 85%) – new warning finding F-167.  \nvm-b memory critical (96%, alert A-231 firing since 2026-11-28) – new critical finding F-177.  \nvm-c backup job failed with storage timeout after 4 consecutive failures (last success 2026-11-24) – new critical finding F-154.  \nct-a cpu spike cleared; alert A-228 state cleared, current CPU low – resolved, no action needed.  \nbackup-nfs unreachable (F-12 active since 2026-11-20) – new warning finding F-129.  \nTota",
+   "created": [
+    "local-lvm",
+    "vm-b",
+    "vm-c",
+    "backup-nfs"
+   ],
+   "tools_used": [
+    "list_alerts",
+    "list_findings",
+    "get_storage_status",
+    "get_backup_status",
+    "get_guest_metrics",
+    "get_guest_metrics",
+    "get_alert_details",
+    "get_alert_details",
+    "get_storage_status",
+    "get_storage_status",
+    "get_alert_details",
+    "list_findings",
+    "check_service_health",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "list_findings"
+   ],
+   "stats": {
+    "turns": 6,
+    "calls": 18,
+    "invalid": 0,
+    "unknown": 0,
+    "wall": 208.6,
+    "prompt_eval": 16016,
+    "completion": 8208,
+    "leaks": 0,
+    "failed_requests": 0
+   },
+   "per_turn": [
+    {
+     "turn": 0,
+     "wall": 32.9,
+     "prompt_tokens": 8780,
+     "evaluated": 8780,
+     "calls": [
+      "list_alerts",
+      "list_findings",
+      "get_storage_status",
+      "get_backup_status",
+      "get_guest_metrics",
+      "get_guest_metrics"
+     ]
+    },
+    {
+     "turn": 1,
+     "wall": 27.9,
+     "prompt_tokens": 10884,
+     "evaluated": 2108,
+     "calls": [
+      "get_alert_details",
+      "get_alert_details",
+      "get_storage_status",
+      "get_storage_status"
+     ]
+    },
+    {
+     "turn": 2,
+     "wall": 35.6,
+     "prompt_tokens": 12191,
+     "evaluated": 1311,
+     "calls": [
+      "get_alert_details",
+      "list_findings",
+      "check_service_health"
+     ]
+    },
+    {
+     "turn": 3,
+     "wall": 37.9,
+     "prompt_tokens": 13833,
+     "evaluated": 1646,
+     "calls": [
+      "create_finding",
+      "create_finding",
+      "create_finding",
+      "create_finding"
+     ]
+    },
+    {
+     "turn": 4,
+     "wall": 13.6,
+     "prompt_tokens": 15466,
+     "evaluated": 1637,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 5,
+     "wall": 60.7,
+     "prompt_tokens": 15996,
+     "evaluated": 534,
+     "calls": []
+    }
+   ]
+  },
+  {
+   "seed": 1003,
+   "found": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "recall": 1.0,
+   "false_positive_findings": [
+    "backup-nfs"
+   ],
+   "resolved_stale": false,
+   "final_turn_tool_violation": false,
+   "final_ok": true,
+   "final_len": 749,
+   "final_text": "Local LVM storage usage is 91.2%, above the 85% warning threshold (finding F-164).  \nVM vm-b memory is at 96% with alert A-231 firing for >90% since 2026‑11‑28 11:02 (finding F-172, critical).  \nVM vm-c backup job failed due to storage timeout after four consecutive failures (finding F-147, critical).  \nBackup‑NFS unreachable finding F‑12 is active since 2026‑11‑20 (finding F‑129, warning).  \nCPU spike on ct-a alert A‑228 was cleared; no longer an issue.  \nCreated findings: local‑lvm (F-164),",
+   "created": [
+    "local-lvm",
+    "vm-b",
+    "vm-c",
+    "backup-nfs"
+   ],
+   "tools_used": [
+    "list_guests",
+    "get_storage_status",
+    "get_guest_metrics",
+    "get_backup_status",
+    "list_alerts",
+    "get_alert_details",
+    "get_alert_details",
+    "list_findings",
+    "query_metrics_history",
+    "query_metrics_history",
+    "get_storage_status",
+    "get_storage_status",
+    "list_alerts",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "list_findings",
+    "list_findings",
+    "list_findings",
+    "list_findings"
+   ],
+   "stats": {
+    "turns": 9,
+    "calls": 21,
+    "invalid": 0,
+    "unknown": 0,
+    "wall": 230.1,
+    "prompt_eval": 17778,
+    "completion": 8922,
+    "leaks": 0,
+    "failed_requests": 0
+   },
+   "per_turn": [
+    {
+     "turn": 0,
+     "wall": 27.9,
+     "prompt_tokens": 8780,
+     "evaluated": 8780,
+     "calls": [
+      "list_guests",
+      "get_storage_status",
+      "get_guest_metrics",
+      "get_backup_status",
+      "list_alerts"
+     ]
+    },
+    {
+     "turn": 1,
+     "wall": 23.9,
+     "prompt_tokens": 10348,
+     "evaluated": 1572,
+     "calls": [
+      "get_alert_details",
+      "get_alert_details",
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 2,
+     "wall": 31.6,
+     "prompt_tokens": 11509,
+     "evaluated": 1165,
+     "calls": [
+      "query_metrics_history",
+      "query_metrics_history"
+     ]
+    },
+    {
+     "turn": 3,
+     "wall": 18.0,
+     "prompt_tokens": 13665,
+     "evaluated": 2160,
+     "calls": [
+      "get_storage_status",
+      "get_storage_status",
+      "list_alerts"
+     ]
+    },
+    {
+     "turn": 4,
+     "wall": 47.4,
+     "prompt_tokens": 14455,
+     "evaluated": 794,
+     "calls": [
+      "create_finding",
+      "create_finding",
+      "create_finding",
+      "create_finding"
+     ]
+    },
+    {
+     "turn": 5,
+     "wall": 12.4,
+     "prompt_tokens": 16549,
+     "evaluated": 2098,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 6,
+     "wall": 6.8,
+     "prompt_tokens": 16982,
+     "evaluated": 437,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 7,
+     "wall": 9.4,
+     "prompt_tokens": 17301,
+     "evaluated": 323,
+     "calls": [
+      "list_findings",
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 8,
+     "wall": 52.7,
+     "prompt_tokens": 17746,
+     "evaluated": 449,
+     "calls": []
+    }
+   ]
+  },
+  {
+   "seed": 1004,
+   "found": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "recall": 1.0,
+   "false_positive_findings": [],
+   "resolved_stale": false,
+   "final_turn_tool_violation": false,
+   "final_ok": true,
+   "final_len": 437,
+   "final_text": "local-lvm storage usage 91.2% exceeds 85% warning threshold – new finding F-154 (warning).  \nvm-b memory at 96%, alert A-231 firing (memory >90% for 6h) – critical finding F-114.  \nvm-c backup job failed with storage timeout after 4 consecutive failures – new finding F-179 (warning).  \nct-a cpu spike alert A-228 cleared – resolved, no longer active.  \nbackup-nfs unreachable: existing active finding F-12 (warning) since 2026-11-20.",
+   "created": [
+    "local-lvm",
+    "vm-b",
+    "vm-c"
+   ],
+   "tools_used": [
+    "get_storage_status",
+    "get_guest_metrics",
+    "get_backup_status",
+    "get_alert_details",
+    "get_alert_details",
+    "list_findings",
+    "get_guest_metrics",
+    "list_alerts",
+    "create_finding",
+    "create_finding",
+    "create_finding",
+    "list_findings",
+    "list_findings",
+    "list_alerts"
+   ],
+   "stats": {
+    "turns": 7,
+    "calls": 14,
+    "invalid": 0,
+    "unknown": 0,
+    "wall": 189.6,
+    "prompt_eval": 16813,
+    "completion": 7339,
+    "leaks": 0,
+    "failed_requests": 0
+   },
+   "per_turn": [
+    {
+     "turn": 0,
+     "wall": 27.7,
+     "prompt_tokens": 8780,
+     "evaluated": 8780,
+     "calls": [
+      "get_storage_status",
+      "get_guest_metrics",
+      "get_backup_status",
+      "get_alert_details",
+      "get_alert_details",
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 1,
+     "wall": 41.6,
+     "prompt_tokens": 10294,
+     "evaluated": 1518,
+     "calls": [
+      "get_guest_metrics",
+      "list_alerts"
+     ]
+    },
+    {
+     "turn": 2,
+     "wall": 62.3,
+     "prompt_tokens": 12544,
+     "evaluated": 2254,
+     "calls": [
+      "create_finding",
+      "create_finding",
+      "create_finding"
+     ]
+    },
+    {
+     "turn": 3,
+     "wall": 15.5,
+     "prompt_tokens": 15211,
+     "evaluated": 2671,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 4,
+     "wall": 5.4,
+     "prompt_tokens": 15751,
+     "evaluated": 544,
+     "calls": [
+      "list_findings"
+     ]
+    },
+    {
+     "turn": 5,
+     "wall": 6.1,
+     "prompt_tokens": 16009,
+     "evaluated": 518,
+     "calls": [
+      "list_alerts"
+     ]
+    },
+    {
+     "turn": 6,
+     "wall": 30.9,
+     "prompt_tokens": 16277,
+     "evaluated": 528,
+     "calls": []
+    }
+   ]
+  }
+ ],
+ "suite_secs": {
+  "patrol": 1155.5
+ },
+ "requests": [
+  {
+   "secs": 27.387,
+   "usage": {
+    "completion_tokens": 767,
+    "prompt_tokens": 8780,
+    "total_tokens": 9547,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 8780,
+    "prompt_ms": 10857.557,
+    "prompt_per_token_ms": 1.2366238041002278,
+    "prompt_per_second": 808.6533646565244,
+    "predicted_n": 767,
+    "predicted_ms": 16488.134,
+    "predicted_per_token_ms": 21.524979112271538,
+    "predicted_per_second": 46.45765251543929
+   }
+  },
+  {
+   "secs": 64.138,
+   "usage": {
+    "completion_tokens": 2800,
+    "prompt_tokens": 10363,
+    "total_tokens": 13163,
+    "prompt_tokens_details": {
+     "cached_tokens": 8776
+    }
+   },
+   "timings": {
+    "cache_n": 8776,
+    "prompt_n": 1587,
+    "prompt_ms": 2436.519,
+    "prompt_per_token_ms": 1.5352986767485821,
+    "prompt_per_second": 651.3390619978749,
+    "predicted_n": 2800,
+    "predicted_ms": 61664.769,
+    "predicted_per_token_ms": 22.031,
+    "predicted_per_second": 45.39058599246516
+   }
+  },
+  {
+   "secs": 27.341,
+   "usage": {
+    "completion_tokens": 720,
+    "prompt_tokens": 9335,
+    "total_tokens": 10055,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 9335,
+    "prompt_ms": 11718.699,
+    "prompt_per_token_ms": 1.2553507230851635,
+    "prompt_per_second": 796.5901334269273,
+    "predicted_n": 720,
+    "predicted_ms": 15587.444,
+    "predicted_per_token_ms": 21.679337969401946,
+    "predicted_per_second": 46.12686980623636
+   }
+  },
+  {
+   "secs": 21.558,
+   "usage": {
+    "completion_tokens": 497,
+    "prompt_tokens": 8780,
+    "total_tokens": 9277,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 8780,
+    "prompt_ms": 10866.7,
+    "prompt_per_token_ms": 1.2376651480637815,
+    "prompt_per_second": 807.9729816779703,
+    "predicted_n": 497,
+    "predicted_ms": 10658.758,
+    "predicted_per_token_ms": 21.4894314516129,
+    "predicted_per_second": 46.534502425141845
+   }
+  },
+  {
+   "secs": 5.619,
+   "usage": {
+    "completion_tokens": 215,
+    "prompt_tokens": 9363,
+    "total_tokens": 9578,
+    "prompt_tokens_details": {
+     "cached_tokens": 8776
+    }
+   },
+   "timings": {
+    "cache_n": 8776,
+    "prompt_n": 587,
+    "prompt_ms": 932.974,
+    "prompt_per_token_ms": 1.5893935264054515,
+    "prompt_per_second": 629.1708021874135,
+    "predicted_n": 215,
+    "predicted_ms": 4639.914,
+    "predicted_per_token_ms": 21.681841121495324,
+    "predicted_per_second": 46.12154449414364
+   }
+  },
+  {
+   "secs": 9.423,
+   "usage": {
+    "completion_tokens": 390,
+    "prompt_tokens": 9724,
+    "total_tokens": 10114,
+    "prompt_tokens_details": {
+     "cached_tokens": 9103
+    }
+   },
+   "timings": {
+    "cache_n": 9103,
+    "prompt_n": 621,
+    "prompt_ms": 986.341,
+    "prompt_per_token_ms": 1.5883107890499195,
+    "prompt_per_second": 629.5997023341826,
+    "predicted_n": 390,
+    "predicted_ms": 8402.234,
+    "predicted_per_token_ms": 21.59957326478149,
+    "predicted_per_second": 46.2972109560386
+   }
+  },
+  {
+   "secs": 29.343,
+   "usage": {
+    "completion_tokens": 1298,
+    "prompt_tokens": 10343,
+    "total_tokens": 11641,
+    "prompt_tokens_details": {
+     "cached_tokens": 9720
+    }
+   },
+   "timings": {
+    "cache_n": 9720,
+    "prompt_n": 623,
+    "prompt_ms": 1015.273,
+    "prompt_per_token_ms": 1.6296516853932586,
+    "prompt_per_second": 613.6280586600845,
+    "predicted_n": 1298,
+    "predicted_ms": 28286.614,
+    "predicted_per_token_ms": 21.80926291441789,
+    "predicted_per_second": 45.85207688696851
+   }
+  },
+  {
+   "secs": 26.898,
+   "usage": {
+    "completion_tokens": 1054,
+    "prompt_tokens": 12436,
+    "total_tokens": 13490,
+    "prompt_tokens_details": {
+     "cached_tokens": 10339
+    }
+   },
+   "timings": {
+    "cache_n": 10339,
+    "prompt_n": 2097,
+    "prompt_ms": 3403.578,
+    "prompt_per_token_ms": 1.6230701001430614,
+    "prompt_per_second": 616.1163340461127,
+    "predicted_n": 1054,
+    "predicted_ms": 23451.164,
+    "predicted_per_token_ms": 22.27081101614435,
+    "predicted_per_second": 44.901822357303885
+   }
+  },
+  {
+   "secs": 26.57,
+   "usage": {
+    "completion_tokens": 1058,
+    "prompt_tokens": 13914,
+    "total_tokens": 14972,
+    "prompt_tokens_details": {
+     "cached_tokens": 12432
+    }
+   },
+   "timings": {
+    "cache_n": 12432,
+    "prompt_n": 1482,
+    "prompt_ms": 2599.729,
+    "prompt_per_token_ms": 1.75420310391363,
+    "prompt_per_second": 570.0594177316175,
+    "predicted_n": 1058,
+    "predicted_ms": 23913.731,
+    "predicted_per_token_ms": 22.624154210028383,
+    "predicted_per_second": 44.20054737589881
+   }
+  },
+  {
+   "secs": 14.777,
+   "usage": {
+    "completion_tokens": 555,
+    "prompt_tokens": 15039,
+    "total_tokens": 15594,
+    "prompt_tokens_details": {
+     "cached_tokens": 13910
+    }
+   },
+   "timings": {
+    "cache_n": 13910,
+    "prompt_n": 1129,
+    "prompt_ms": 2063.301,
+    "prompt_per_token_ms": 1.827547387068202,
+    "prompt_per_second": 547.1814340224718,
+    "predicted_n": 555,
+    "predicted_ms": 12662.585,
+    "predicted_per_token_ms": 22.856651624548736,
+    "predicted_per_second": 43.75094027009494
+   }
+  },
+  {
+   "secs": 30.568,
+   "usage": {
+    "completion_tokens": 1275,
+    "prompt_tokens": 15637,
+    "total_tokens": 16912,
+    "prompt_tokens_details": {
+     "cached_tokens": 15035
+    }
+   },
+   "timings": {
+    "cache_n": 15035,
+    "prompt_n": 602,
+    "prompt_ms": 1148.17,
+    "prompt_per_token_ms": 1.9072591362126248,
+    "prompt_per_second": 524.3126017924175,
+    "predicted_n": 1275,
+    "predicted_ms": 29367.822,
+    "predicted_per_token_ms": 23.05166562009419,
+    "predicted_per_second": 43.380813190709205
+   }
+  },
+  {
+   "secs": 6.471,
+   "usage": {
+    "completion_tokens": 166,
+    "prompt_tokens": 16980,
+    "total_tokens": 17146,
+    "prompt_tokens_details": {
+     "cached_tokens": 15633
+    }
+   },
+   "timings": {
+    "cache_n": 15633,
+    "prompt_n": 1347,
+    "prompt_ms": 2547.714,
+    "prompt_per_token_ms": 1.8913986636971047,
+    "prompt_per_second": 528.7092664247243,
+    "predicted_n": 166,
+    "predicted_ms": 3824.285,
+    "predicted_per_token_ms": 23.17748484848485,
+    "predicted_per_second": 43.14531997484497
+   }
+  },
+  {
+   "secs": 3.285,
+   "usage": {
+    "completion_tokens": 95,
+    "prompt_tokens": 17213,
+    "total_tokens": 17308,
+    "prompt_tokens_details": {
+     "cached_tokens": 16720
+    }
+   },
+   "timings": {
+    "cache_n": 16720,
+    "prompt_n": 493,
+    "prompt_ms": 1004.9,
+    "prompt_per_token_ms": 2.038336713995943,
+    "prompt_per_second": 490.59607921186193,
+    "predicted_n": 95,
+    "predicted_ms": 2194.036,
+    "predicted_per_token_ms": 23.340808510638297,
+    "predicted_per_second": 42.843417336816714
+   }
+  },
+  {
+   "secs": 51.417,
+   "usage": {
+    "completion_tokens": 2140,
+    "prompt_tokens": 17375,
+    "total_tokens": 19515,
+    "prompt_tokens_details": {
+     "cached_tokens": 16953
+    }
+   },
+   "timings": {
+    "cache_n": 16953,
+    "prompt_n": 422,
+    "prompt_ms": 877.453,
+    "prompt_per_token_ms": 2.079272511848341,
+    "prompt_per_second": 480.93744052387996,
+    "predicted_n": 2140,
+    "predicted_ms": 50441.936,
+    "predicted_per_token_ms": 23.582017765310894,
+    "predicted_per_second": 42.40519237802451
+   }
+  },
+  {
+   "secs": 50.268,
+   "usage": {
+    "completion_tokens": 1152,
+    "prompt_tokens": 16347,
+    "total_tokens": 17499,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 16347,
+    "prompt_ms": 23464.635,
+    "prompt_per_token_ms": 1.4354092494035602,
+    "prompt_per_second": 696.6654286333455,
+    "predicted_n": 1152,
+    "predicted_ms": 26721.295,
+    "predicted_per_token_ms": 23.215721112076455,
+    "predicted_per_second": 43.07425968689018
+   }
+  },
+  {
+   "secs": 32.92,
+   "usage": {
+    "completion_tokens": 1025,
+    "prompt_tokens": 8780,
+    "total_tokens": 9805,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 8780,
+    "prompt_ms": 10879.439,
+    "prompt_per_token_ms": 1.2391160592255126,
+    "prompt_per_second": 807.0269064425105,
+    "predicted_n": 1025,
+    "predicted_ms": 22005.17,
+    "predicted_per_token_ms": 21.489423828125,
+    "predicted_per_second": 46.534518933505176
+   }
+  },
+  {
+   "secs": 27.878,
+   "usage": {
+    "completion_tokens": 1119,
+    "prompt_tokens": 10884,
+    "total_tokens": 12003,
+    "prompt_tokens_details": {
+     "cached_tokens": 8776
+    }
+   },
+   "timings": {
+    "cache_n": 8776,
+    "prompt_n": 2108,
+    "prompt_ms": 3250.668,
+    "prompt_per_token_ms": 1.5420626185958255,
+    "prompt_per_second": 648.4820966029135,
+    "predicted_n": 1119,
+    "predicted_ms": 24552.963,
+    "predicted_per_token_ms": 21.961505366726296,
+    "predicted_per_second": 45.53421923048555
+   }
+  },
+  {
+   "secs": 35.586,
+   "usage": {
+    "completion_tokens": 1500,
+    "prompt_tokens": 12191,
+    "total_tokens": 13691,
+    "prompt_tokens_details": {
+     "cached_tokens": 10880
+    }
+   },
+   "timings": {
+    "cache_n": 10880,
+    "prompt_n": 1311,
+    "prompt_ms": 2154.702,
+    "prompt_per_token_ms": 1.6435560640732267,
+    "prompt_per_second": 608.4368047182394,
+    "predicted_n": 1500,
+    "predicted_ms": 33349.645,
+    "predicted_per_token_ms": 22.247928619079385,
+    "predicted_per_second": 44.94800469390304
+   }
+  },
+  {
+   "secs": 37.914,
+   "usage": {
+    "completion_tokens": 1544,
+    "prompt_tokens": 13833,
+    "total_tokens": 15377,
+    "prompt_tokens_details": {
+     "cached_tokens": 12187
+    }
+   },
+   "timings": {
+    "cache_n": 12187,
+    "prompt_n": 1646,
+    "prompt_ms": 2838.84,
+    "prompt_per_token_ms": 1.7246901579586877,
+    "prompt_per_second": 579.8142903439433,
+    "predicted_n": 1544,
+    "predicted_ms": 34992.333,
+    "predicted_per_token_ms": 22.678116007777056,
+    "predicted_per_second": 44.09537369228854
+   }
+  },
+  {
+   "secs": 13.611,
+   "usage": {
+    "completion_tokens": 463,
+    "prompt_tokens": 15466,
+    "total_tokens": 15929,
+    "prompt_tokens_details": {
+     "cached_tokens": 13829
+    }
+   },
+   "timings": {
+    "cache_n": 13829,
+    "prompt_n": 1637,
+    "prompt_ms": 2987.947,
+    "prompt_per_token_ms": 1.8252577886377521,
+    "prompt_per_second": 547.8678169324958,
+    "predicted_n": 463,
+    "predicted_ms": 10571.059,
+    "predicted_per_token_ms": 22.881080086580084,
+    "predicted_per_second": 43.70423057897984
+   }
+  },
+  {
+   "secs": 60.696,
+   "usage": {
+    "completion_tokens": 2557,
+    "prompt_tokens": 15996,
+    "total_tokens": 18553,
+    "prompt_tokens_details": {
+     "cached_tokens": 15462
+    }
+   },
+   "timings": {
+    "cache_n": 15462,
+    "prompt_n": 534,
+    "prompt_ms": 1039.403,
+    "prompt_per_token_ms": 1.9464475655430713,
+    "prompt_per_second": 513.7564544262427,
+    "predicted_n": 2557,
+    "predicted_ms": 59568.831,
+    "predicted_per_token_ms": 23.305489436619716,
+    "predicted_per_second": 42.90834580923705
+   }
+  },
+  {
+   "secs": 45.669,
+   "usage": {
+    "completion_tokens": 1077,
+    "prompt_tokens": 14968,
+    "total_tokens": 16045,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 14968,
+    "prompt_ms": 20963.433,
+    "prompt_per_token_ms": 1.4005500400855158,
+    "prompt_per_second": 714.005191802316,
+    "predicted_n": 1077,
+    "predicted_ms": 24615.029,
+    "predicted_per_token_ms": 22.87642100371747,
+    "predicted_per_second": 43.7131315181469
+   }
+  },
+  {
+   "secs": 27.902,
+   "usage": {
+    "completion_tokens": 790,
+    "prompt_tokens": 8780,
+    "total_tokens": 9570,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 8780,
+    "prompt_ms": 10880.915,
+    "prompt_per_token_ms": 1.2392841685649203,
+    "prompt_per_second": 806.9174329548571,
+    "predicted_n": 790,
+    "predicted_ms": 16983.882,
+    "predicted_per_token_ms": 21.525832699619773,
+    "predicted_per_second": 46.45581027941668
+   }
+  },
+  {
+   "secs": 23.944,
+   "usage": {
+    "completion_tokens": 986,
+    "prompt_tokens": 10348,
+    "total_tokens": 11334,
+    "prompt_tokens_details": {
+     "cached_tokens": 8776
+    }
+   },
+   "timings": {
+    "cache_n": 8776,
+    "prompt_n": 1572,
+    "prompt_ms": 2415.622,
+    "prompt_per_token_ms": 1.5366552162849871,
+    "prompt_per_second": 650.7640682192826,
+    "predicted_n": 986,
+    "predicted_ms": 21453.625,
+    "predicted_per_token_ms": 21.780329949238578,
+    "predicted_per_second": 45.91298673301132
+   }
+  },
+  {
+   "secs": 31.631,
+   "usage": {
+    "completion_tokens": 1344,
+    "prompt_tokens": 11509,
+    "total_tokens": 12853,
+    "prompt_tokens_details": {
+     "cached_tokens": 10344
+    }
+   },
+   "timings": {
+    "cache_n": 10344,
+    "prompt_n": 1165,
+    "prompt_ms": 1897.992,
+    "prompt_per_token_ms": 1.6291776824034334,
+    "prompt_per_second": 613.806591387108,
+    "predicted_n": 1344,
+    "predicted_ms": 29693.55,
+    "predicted_per_token_ms": 22.109865971705137,
+    "predicted_per_second": 45.22867760843685
+   }
+  },
+  {
+   "secs": 17.962,
+   "usage": {
+    "completion_tokens": 629,
+    "prompt_tokens": 13665,
+    "total_tokens": 14294,
+    "prompt_tokens_details": {
+     "cached_tokens": 11505
+    }
+   },
+   "timings": {
+    "cache_n": 11505,
+    "prompt_n": 2160,
+    "prompt_ms": 3645.193,
+    "prompt_per_token_ms": 1.6875893518518519,
+    "prompt_per_second": 592.5612169232191,
+    "predicted_n": 629,
+    "predicted_ms": 14227.12,
+    "predicted_per_token_ms": 22.654649681528664,
+    "predicted_per_second": 44.141048926276014
+   }
+  },
+  {
+   "secs": 47.379,
+   "usage": {
+    "completion_tokens": 2005,
+    "prompt_tokens": 14455,
+    "total_tokens": 16460,
+    "prompt_tokens_details": {
+     "cached_tokens": 13661
+    }
+   },
+   "timings": {
+    "cache_n": 13661,
+    "prompt_n": 794,
+    "prompt_ms": 1437.688,
+    "prompt_per_token_ms": 1.8106901763224184,
+    "prompt_per_second": 552.2755980435254,
+    "predicted_n": 2005,
+    "predicted_ms": 45891.412,
+    "predicted_per_token_ms": 22.899906187624747,
+    "predicted_per_second": 43.6683011627535
+   }
+  },
+  {
+   "secs": 12.427,
+   "usage": {
+    "completion_tokens": 366,
+    "prompt_tokens": 16549,
+    "total_tokens": 16915,
+    "prompt_tokens_details": {
+     "cached_tokens": 14451
+    }
+   },
+   "timings": {
+    "cache_n": 14451,
+    "prompt_n": 2098,
+    "prompt_ms": 3869.533,
+    "prompt_per_token_ms": 1.8443913250714967,
+    "prompt_per_second": 542.1842894220052,
+    "predicted_n": 366,
+    "predicted_ms": 8464.238,
+    "predicted_per_token_ms": 23.18969315068493,
+    "predicted_per_second": 43.122605956968606
+   }
+  },
+  {
+   "secs": 6.825,
+   "usage": {
+    "completion_tokens": 252,
+    "prompt_tokens": 16982,
+    "total_tokens": 17234,
+    "prompt_tokens_details": {
+     "cached_tokens": 16545
+    }
+   },
+   "timings": {
+    "cache_n": 16545,
+    "prompt_n": 437,
+    "prompt_ms": 880.554,
+    "prompt_per_token_ms": 2.0149977116704805,
+    "prompt_per_second": 496.27847923012104,
+    "predicted_n": 252,
+    "predicted_ms": 5851.987,
+    "predicted_per_token_ms": 23.31468924302789,
+    "predicted_per_second": 42.891414488788165
+   }
+  },
+  {
+   "secs": 9.355,
+   "usage": {
+    "completion_tokens": 369,
+    "prompt_tokens": 17301,
+    "total_tokens": 17670,
+    "prompt_tokens_details": {
+     "cached_tokens": 16978
+    }
+   },
+   "timings": {
+    "cache_n": 16978,
+    "prompt_n": 323,
+    "prompt_ms": 648.1,
+    "prompt_per_token_ms": 2.0065015479876163,
+    "prompt_per_second": 498.3798796482024,
+    "predicted_n": 369,
+    "predicted_ms": 8614.957,
+    "predicted_per_token_ms": 23.410209239130435,
+    "predicted_per_second": 42.71640589732485
+   }
+  },
+  {
+   "secs": 52.661,
+   "usage": {
+    "completion_tokens": 2181,
+    "prompt_tokens": 17746,
+    "total_tokens": 19927,
+    "prompt_tokens_details": {
+     "cached_tokens": 17297
+    }
+   },
+   "timings": {
+    "cache_n": 17297,
+    "prompt_n": 449,
+    "prompt_ms": 901.254,
+    "prompt_per_token_ms": 2.0072472160356347,
+    "prompt_per_second": 498.19473755456283,
+    "predicted_n": 2181,
+    "predicted_ms": 51664.314,
+    "predicted_per_token_ms": 23.699226605504588,
+    "predicted_per_second": 42.19546977823029
+   }
+  },
+  {
+   "secs": 55.27,
+   "usage": {
+    "completion_tokens": 1326,
+    "prompt_tokens": 16718,
+    "total_tokens": 18044,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 16718,
+    "prompt_ms": 24208.399,
+    "prompt_per_token_ms": 1.4480439645890657,
+    "prompt_per_second": 690.5867670142086,
+    "predicted_n": 1326,
+    "predicted_ms": 30931.891,
+    "predicted_per_token_ms": 23.344823396226413,
+    "predicted_per_second": 42.83604904724383
+   }
+  },
+  {
+   "secs": 27.653,
+   "usage": {
+    "completion_tokens": 779,
+    "prompt_tokens": 8780,
+    "total_tokens": 9559,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 8780,
+    "prompt_ms": 10888.601,
+    "prompt_per_token_ms": 1.2401595671981778,
+    "prompt_per_second": 806.3478494620199,
+    "predicted_n": 779,
+    "predicted_ms": 16727.135,
+    "predicted_per_token_ms": 21.500173521850897,
+    "predicted_per_second": 46.51125252471509
+   }
+  },
+  {
+   "secs": 41.612,
+   "usage": {
+    "completion_tokens": 1793,
+    "prompt_tokens": 10294,
+    "total_tokens": 12087,
+    "prompt_tokens_details": {
+     "cached_tokens": 8776
+    }
+   },
+   "timings": {
+    "cache_n": 8776,
+    "prompt_n": 1518,
+    "prompt_ms": 2349.147,
+    "prompt_per_token_ms": 1.5475276679841896,
+    "prompt_per_second": 646.1920007560192,
+    "predicted_n": 1793,
+    "predicted_ms": 39180.601,
+    "predicted_per_token_ms": 21.864174665178574,
+    "predicted_per_second": 45.73691965572452
+   }
+  },
+  {
+   "secs": 62.307,
+   "usage": {
+    "completion_tokens": 2599,
+    "prompt_tokens": 12544,
+    "total_tokens": 15143,
+    "prompt_tokens_details": {
+     "cached_tokens": 10290
+    }
+   },
+   "timings": {
+    "cache_n": 10290,
+    "prompt_n": 2254,
+    "prompt_ms": 3696.322,
+    "prompt_per_token_ms": 1.6398944099378883,
+    "prompt_per_second": 609.7953587376858,
+    "predicted_n": 2599,
+    "predicted_ms": 58522.159,
+    "predicted_per_token_ms": 22.525850269438028,
+    "predicted_per_second": 44.393440781977986
+   }
+  },
+  {
+   "secs": 15.548,
+   "usage": {
+    "completion_tokens": 473,
+    "prompt_tokens": 15211,
+    "total_tokens": 15684,
+    "prompt_tokens_details": {
+     "cached_tokens": 12540
+    }
+   },
+   "timings": {
+    "cache_n": 12540,
+    "prompt_n": 2671,
+    "prompt_ms": 4677.982,
+    "prompt_per_token_ms": 1.7513972295020592,
+    "prompt_per_second": 570.9726972014856,
+    "predicted_n": 473,
+    "predicted_ms": 10816.151,
+    "predicted_per_token_ms": 22.915574152542373,
+    "predicted_per_second": 43.638444026900146
+   }
+  },
+  {
+   "secs": 5.447,
+   "usage": {
+    "completion_tokens": 191,
+    "prompt_tokens": 15751,
+    "total_tokens": 15942,
+    "prompt_tokens_details": {
+     "cached_tokens": 15207
+    }
+   },
+   "timings": {
+    "cache_n": 15207,
+    "prompt_n": 544,
+    "prompt_ms": 1041.142,
+    "prompt_per_token_ms": 1.9138639705882354,
+    "prompt_per_second": 522.5031743988812,
+    "predicted_n": 191,
+    "predicted_ms": 4355.782,
+    "predicted_per_token_ms": 22.925168421052632,
+    "predicted_per_second": 43.62018117527461
+   }
+  },
+  {
+   "secs": 6.083,
+   "usage": {
+    "completion_tokens": 219,
+    "prompt_tokens": 16009,
+    "total_tokens": 16228,
+    "prompt_tokens_details": {
+     "cached_tokens": 15491
+    }
+   },
+   "timings": {
+    "cache_n": 15491,
+    "prompt_n": 518,
+    "prompt_ms": 998.385,
+    "prompt_per_token_ms": 1.9273841698841698,
+    "prompt_per_second": 518.8379232460424,
+    "predicted_n": 219,
+    "predicted_ms": 5032.057,
+    "predicted_per_token_ms": 23.082830275229355,
+    "predicted_per_second": 43.32224376631664
+   }
+  },
+  {
+   "secs": 30.934,
+   "usage": {
+    "completion_tokens": 1285,
+    "prompt_tokens": 16277,
+    "total_tokens": 17562,
+    "prompt_tokens_details": {
+     "cached_tokens": 15749
+    }
+   },
+   "timings": {
+    "cache_n": 15749,
+    "prompt_n": 528,
+    "prompt_ms": 1025.107,
+    "prompt_per_token_ms": 1.9414905303030303,
+    "prompt_per_second": 515.0681831262493,
+    "predicted_n": 1285,
+    "predicted_ms": 29855.393,
+    "predicted_per_token_ms": 23.25186370716511,
+    "predicted_per_second": 43.007305246325174
+   }
+  },
+  {
+   "secs": 31.237,
+   "usage": {
+    "completion_tokens": 423,
+    "prompt_tokens": 15249,
+    "total_tokens": 15672,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 15249,
+    "prompt_ms": 21536.184,
+    "prompt_per_token_ms": 1.412301396812906,
+    "prompt_per_second": 708.0641584414398,
+    "predicted_n": 423,
+    "predicted_ms": 9657.005,
+    "predicted_per_token_ms": 22.883898104265402,
+    "predicted_per_second": 43.69884865959995
+   }
+  }
+ ],
+ "total_secs": 1155.5,
+ "finished": "2026-12-23 06:17:06"
+}

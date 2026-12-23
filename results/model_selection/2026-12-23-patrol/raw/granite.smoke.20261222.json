@@ -1,0 +1,59 @@
+{
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I'll check the storage status for you. To do this, I need to know the specific storage identifier (e.g., \"local-lvm\"). Could you please provide the exact storage name or identifier?\n\nIf you're unsure, I can still proceed with the given query, but I'll need the storage parameter to call the function. Let me know if you have the storage identifier or if you'd like me to use \"local-lvm\" as the storage parameter.\n\nI'll proceed with using \"local-lvm\" as the storage parameter unless you specify otherwise.\n\nLet me call the function with storage: \"local-lvm\".",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_storage_status",
+        "arguments": "{\"storage\":\"local-lvm\"}"
+       },
+       "id": "Wd8RcR0QPDwypaahTiFtOelPkUHXOQZQ"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1798009676,
+  "model": "candidate-slot-1",
+  "system_fingerprint": "b12033-785322d17",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 172,
+   "prompt_tokens": 276,
+   "total_tokens": 448,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "id": "chatcmpl-dbCfYjKEvwkGvqePRaqN0yoWc76NCMBQ",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 276,
+   "prompt_ms": 4744.333,
+   "prompt_per_token_ms": 17.189612318840577,
+   "prompt_per_second": 58.17466859935844,
+   "predicted_n": 172,
+   "predicted_ms": 8252.347,
+   "predicted_per_token_ms": 48.25933918128655,
+   "predicted_per_second": 20.721377809246267
+  }
+ },
+ "load_and_answer_secs": 44.8,
+ "vram_mib": 2875,
+ "mem": {
+  "cur": 2166,
+  "anon": 383,
+  "pgmajfault": 9160,
+  "psi": [
+   "some avg10=0.00 avg60=0.01 avg300=0.00 total=74557",
+   "full avg10=0.00 avg60=0.01 avg300=0.00 total=74557"
+  ]
+ }
+}
