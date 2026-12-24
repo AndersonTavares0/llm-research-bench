@@ -2,6 +2,8 @@
 
 Data and code: [`results/model_selection/2026-12-23-qwen3.5-4b-unsloth-q4_k_m-mtp-agent-loop/`](../../results/model_selection/2026-12-23-qwen3.5-4b-unsloth-q4_k_m-mtp-agent-loop/). Earlier rounds: [model selection](model-selection-patrol.md).
 
+**Correction (2026-12-24):** other clients used the server during 12 of the 96 runs. See [Contaminated runs](#contaminated-runs).
+
 ## Outcome
 
 - **A final JSON-schema request recovers what tool calls miss.** Over 96 runs, recall rose by +0.31 (95% interval +0.21 to +0.42, resampling the 16 seeds; higher in 14 seeds, lower in none). In the `en` arm: 0.60 by `create_finding` calls, 0.98 by the JSON request.
@@ -49,3 +51,17 @@ Paired differences in tool-call recall against `en` (exact sign-flip, Holm over 
 - The mock answered an unknown alert id with the record of another alert, which may have fed loops. Fixed for later stages, so later results are not directly comparable.
 - The JSON request names the decision per resource, which is itself a form of checklist; it needs a program that controls the agent loop.
 - The false positive (stale finding recorded again) is not solved by the JSON step.
+
+## Contaminated runs
+
+Other clients sent requests to the same server during 12 of the 96 runs, including all six arms at seed 1000. They were **not repeated**; the original data and tables above are unchanged. List: [contaminated-runs.json](../../results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/contaminated-runs.json).
+
+| against `en` | with all runs | without contaminated runs |
+|---|---|---|
+| JSON minus tool recall, pooled | +0.31, 96 runs | +0.30, 84 runs |
+| en-act, tool recall | +0.31, p 0.047, Holm 0.23 | +0.29, p 0.094, Holm 0.47 |
+| en-compact, tool recall | +0.17 | +0.06 |
+| pt, tool recall | -0.23 | -0.14 |
+| wall s: pt / en-pt / en-verify | +43 / +61 / +52 | +30 / +28 / +42 (pt: Holm 0.051) |
+
+No conclusion flips: the JSON step still recovers what tool calls miss, and no arm passes the rule. The evidence for `en-act` and the slowness of `pt` are weaker than first written.

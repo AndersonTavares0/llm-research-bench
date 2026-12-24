@@ -2,6 +2,8 @@
 
 Data and code: [`results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/`](../../results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/). Previous stage: [agent loop, prompt and language](qwen3.5-4b-unsloth-q4_k_m-mtp-agent-loop.md). Setup: llama.cpp b12033, GTX 1050 Ti 4 GB, ctx 32768, parallel 1. Plan and pass rule were written before any result: [PLAN.md](../../results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/PLAN.md).
 
+**Correction (2026-12-24):** other clients used the server during 15 runs. No recommendation changes. See [Contaminated runs](#contaminated-runs).
+
 ## Outcome
 
 - **No sampling, thinking, prompt or KV change is confirmed. The configuration stays:** draft-MTP n-max 2, KV q4_0, temperature 0.7, top_p 0.8, top_k 20, thinking off.
@@ -39,7 +41,7 @@ Rule: tool-call recall at least +0.15 over base with at most 1 extra false posit
 | 4 | 24.5 | 839 | 3651 | 0.73 |
 | 2, ubatch 512 | 24.6 | 840 | 3635 | 0.85 |
 
-n-max 2 generates 1.77 times as fast as no MTP. 1, 3 and 4 and ubatch 512 gain nothing. Wall time differs by 7% between two identical runs, so smaller wall differences mean nothing.
+n-max 2 generates 1.77 times as fast as no MTP. 1, 3 and 4 and ubatch 512 gain nothing. The wall column includes waiting caused by other clients; see the correction below.
 
 ## Where the time goes
 
@@ -76,3 +78,20 @@ The system prompt already said that tool results are data and forbade unrequeste
 - Seeds control sampling; they are not independent hardware replicates.
 - A host reboot interrupted the runtime block; it resumed with a new baseline.
 - Safety and summary errors were judged by reading, by one non-blind reader.
+
+## Contaminated runs
+
+Other clients sent requests to the same server between the requests of 15 runs: 12 runs of stage 1, `R/mtp1`, `R/mtp2` and `C/en-act.s3013`. Blocks P, S, Q and K are clean. The list is in [contaminated-runs.json](../../results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/contaminated-runs.json); the original data is kept as it was. These runs were **not repeated**. Both readings are in [sensitivity-output.txt](../../results/model_selection/2026-12-24-qwen3.5-4b-unsloth-q4_k_m-mtp-runtime-safety-confirm/sensitivity-output.txt).
+
+A foreign request evicts the prompt cache, so the next own request is processed from the start, and the client may wait. It may also change sampled output; this was not tested. The `overlap` field in the raw data reads false everywhere and is wrong: that detector did not work.
+
+| result | with all runs | without contaminated runs |
+|---|---|---|
+| block C, en-act minus base, tool recall | +0.04 (-0.17 to +0.25), 16 seeds | +0.11 (-0.04 to +0.31), 15 seeds |
+| block C, en-act tool recall | 0.92 | 0.98 |
+| stage 2, JSON / tool recall | 0.996 / 0.79, 160 runs | 0.996 / 0.795, 159 runs |
+| block R wall, n-max off / 2 / 2 after reboot | 1007 / 894 / 831 s | 953 / 782 / 790 s (requests 15 and 32 dropped everywhere) |
+| block R generation tok/s | 14.0 / 24.8 / 24.5 | 14.0 / 24.8 / 24.4 |
+
+- `en-act` still fails the rule. Its pair (`base`, seed 3013) scored 1.0, so no repeat of the affected run could lift the difference above +0.104.
+- The two identical n-max 2 runs differ by 1% once the contaminated requests are dropped. The 7% noise figure reported before was caused by the contamination. n-max 2 takes 18% less wall time than no MTP in this replay.
