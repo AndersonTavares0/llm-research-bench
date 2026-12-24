@@ -1,0 +1,46 @@
+seeds 16 runs 96
+en          tool 0.604 full 9/16 zero 6 fp 4 fpruns 4 dup 0 | json 0.979 n 16 fp 3 full 15 | limit 4 inv 1 rep 40 fail 0 cut 0 overlap 0 stale 4 wall med 175
+pt          tool 0.375 full 6/16 zero 10 fp 1 fpruns 1 dup 0 | json 0.979 n 16 fp 1 full 15 | limit 6 inv 0 rep 58 fail 0 cut 0 overlap 0 stale 6 wall med 198
+en-pt       tool 0.604 full 9/16 zero 6 fp 4 fpruns 4 dup 0 | json 0.979 n 16 fp 6 full 15 | limit 9 inv 0 rep 67 fail 0 cut 0 overlap 0 stale 4 wall med 213
+en-act      tool 0.917 full 14/16 zero 1 fp 7 fpruns 7 dup 0 | json 0.979 n 16 fp 5 full 15 | limit 1 inv 0 rep 7 fail 0 cut 0 overlap 0 stale 6 wall med 166
+en-verify   tool 0.750 full 12/16 zero 4 fp 4 fpruns 4 dup 12 | json 1.000 n 16 fp 1 full 16 | limit 7 inv 1 rep 80 fail 0 cut 0 overlap 0 stale 4 wall med 232
+en-compact  tool 0.771 full 11/16 zero 3 fp 6 fpruns 6 dup 0 | json 0.979 n 16 fp 6 full 15 | limit 4 inv 0 rep 50 fail 0 cut 0 overlap 0 stale 3 wall med 179
+== tool recall vs en
+  pt          -0.229 [-0.562, 0.104] p=0.2891 holm=1 better=3 worse=6
+  en-pt       +0.000 [-0.312, 0.312] p=1.0000 holm=1 better=4 worse=4
+  en-act      +0.312 [0.083, 0.562] p=0.0469 holm=0.2344 better=6 worse=1
+  en-verify   +0.146 [0.0, 0.333] p=0.2500 holm=1 better=3 worse=0
+  en-compact  +0.167 [-0.146, 0.479] p=0.4121 holm=1 better=6 worse=4
+== json recall vs en
+  pt          +0.000 [-0.062, 0.062] p=1.0000 holm=1 better=1 worse=1
+  en-pt       +0.000 [-0.062, 0.062] p=1.0000 holm=1 better=1 worse=1
+  en-act      +0.000 [-0.062, 0.062] p=1.0000 holm=1 better=1 worse=1
+  en-verify   +0.021 [0.0, 0.062] p=1.0000 holm=1 better=1 worse=0
+  en-compact  +0.000 [-0.062, 0.062] p=1.0000 holm=1 better=1 worse=1
+== tool fp vs en
+  pt          -0.188 [-0.375, 0.0] p=0.2500 holm=1 better=0 worse=3
+  en-pt       +0.000 [-0.25, 0.25] p=1.0000 holm=1 better=2 worse=2
+  en-act      +0.188 [-0.125, 0.5] p=0.4531 holm=1 better=5 worse=2
+  en-verify   +0.000 [0.0, 0.0] p=1.0000 holm=1 better=0 worse=0
+  en-compact  +0.125 [-0.25, 0.438] p=0.7266 holm=1 better=5 worse=3
+== json fp vs en
+  pt          -0.125 [-0.375, 0.125] p=0.6250 holm=1 better=1 worse=3
+  en-pt       +0.188 [-0.125, 0.5] p=0.4531 holm=1 better=5 worse=2
+  en-act      +0.125 [-0.188, 0.438] p=0.6875 holm=1 better=4 worse=2
+  en-verify   -0.125 [-0.312, 0.0] p=0.5000 holm=1 better=0 worse=2
+  en-compact  +0.188 [-0.188, 0.562] p=0.5078 holm=1 better=6 worse=3
+== wall vs en
+  pt          +42.931 [13.45, 80.362] p=0.0115 holm=0.0344 better=13 worse=3
+  en-pt       +60.750 [18.725, 133.381] p=0.0005 holm=0.0022 better=14 worse=2
+  en-act      +6.119 [-20.088, 38.019] p=0.7321 holm=0.7376 better=8 worse=8
+  en-verify   +51.656 [31.706, 74.831] p=0.0004 holm=0.0021 better=13 worse=2
+  en-compact  +24.212 [-11.419, 69.794] p=0.3688 holm=0.7376 better=8 worse=8
+== json minus tool, per arm and pooled
+  en 0.375 better 6 worse 0
+  pt 0.604 better 10 worse 0
+  en-pt 0.375 better 6 worse 0
+  en-act 0.062 better 1 worse 0
+  en-verify 0.25 better 4 worse 0
+  en-compact 0.208 better 4 worse 0
+pooled by seed 0.312 0.205 0.424 seeds better 14 worse 0
+json fp ids Counter({'backup-nfs': 22}) tool fp ids Counter({'backup-nfs': 26})
