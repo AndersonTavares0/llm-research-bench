@@ -1,0 +1,80 @@
+== analyze.py
+Q base {'n': 16, 'tool': 0.625, 'tool_fp': 6, 'full': 10, 'zero': 6, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 5, 'limit': 2, 'rep': 49, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 3, 'wall': 169, 'overlap': 0}
+Q t02 {'n': 16, 'tool': 0.667, 'tool_fp': 10, 'full': 10, 'zero': 5, 'dup': 0, 'json_n': 16, 'json': 0.979, 'json_fp': 12, 'limit': 5, 'rep': 104, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 1, 'wall': 173, 'overlap': 0}
+Q t10 {'n': 16, 'tool': 0.875, 'tool_fp': 4, 'full': 14, 'zero': 2, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 2, 'limit': 1, 'rep': 29, 'invalid': 1, 'cut': 0, 'fail': 0, 'stale': 7, 'wall': 193, 'overlap': 0}
+Q pres {'n': 16, 'tool': 0.75, 'tool_fp': 5, 'full': 12, 'zero': 4, 'dup': 3, 'json_n': 16, 'json': 1.0, 'json_fp': 3, 'limit': 1, 'rep': 38, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 5, 'wall': 179, 'overlap': 0}
+Q think {'n': 16, 'tool': 0.938, 'tool_fp': 2, 'full': 15, 'zero': 1, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 1, 'limit': 0, 'rep': 10, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 2, 'wall': 228, 'overlap': 0}
+  Q t02 - base tool recall: +0.042 [-0.271, 0.375] p=1.0 holm=1 b/w=4/4
+  Q t10 - base tool recall: +0.250 [-0.062, 0.562] p=0.2891 holm=0.8673 b/w=6/2
+  Q pres - base tool recall: +0.125 [-0.188, 0.438] p=0.6875 holm=1 b/w=4/2
+  Q think - base tool recall: +0.312 [0.0, 0.562] p=0.125 holm=0.5 b/w=6/1
+  Q t02 - base tool fp: +0.250 [-0.062, 0.562] p=0.2891 holm=1 b/w=6/2
+  Q t10 - base tool fp: -0.125 [-0.438, 0.188] p=0.6875 holm=1 b/w=2/4
+  Q pres - base tool fp: -0.062 [-0.375, 0.25] p=1.0 holm=1 b/w=3/4
+  Q think - base tool fp: -0.250 [-0.562, 0.062] p=0.2891 holm=1 b/w=2/6
+  Q t02 - base json recall: -0.021 [-0.062, 0.0] p=1.0 holm=1 b/w=0/1
+  Q t10 - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  Q pres - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  Q think - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  Q t02 - base json fp: +0.438 [0.125, 0.75] p=0.0391 holm=0.1564 b/w=8/1
+  Q t10 - base json fp: -0.188 [-0.438, 0.062] p=0.375 holm=0.75 b/w=1/4
+  Q pres - base json fp: -0.125 [-0.375, 0.125] p=0.625 holm=0.75 b/w=1/3
+  Q think - base json fp: -0.250 [-0.5, 0.0] p=0.2188 holm=0.6564 b/w=1/5
+  Q t02 - base wall: +0.362 [-9.988, 10.444] p=0.9478 holm=1 b/w=9/7
+  Q t10 - base wall: +23.588 [3.425, 45.5] p=0.045 holm=0.135 b/w=11/5
+  Q pres - base wall: +3.338 [-8.012, 14.325] p=0.6045 holm=1 b/w=10/6
+  Q think - base wall: +47.500 [29.375, 64.675] p=0.0004 holm=0.0016 b/w=15/1
+Q JSON-tool recall pooled 0.225 [0.138, 0.325] seeds +/- 11 0
+Q fp pooled tool 27 json 23 of 80 Counter({'backup-nfs': 50})
+K base {'n': 16, 'tool': 0.625, 'tool_fp': 6, 'full': 10, 'zero': 6, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 5, 'limit': 2, 'rep': 49, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 3, 'wall': 169, 'overlap': 0}
+K kvq8 {'n': 16, 'tool': 0.625, 'tool_fp': 4, 'full': 10, 'zero': 6, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 5, 'limit': 3, 'rep': 70, 'invalid': 0, 'cut': 1, 'fail': 0, 'stale': 4, 'wall': 193, 'overlap': 0}
+  K kvq8 - base tool recall: +0.000 [-0.312, 0.312] p=1.0 holm=1 b/w=3/3
+  K kvq8 - base tool fp: -0.125 [-0.438, 0.188] p=0.7266 holm=0.7266 b/w=3/5
+  K kvq8 - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  K kvq8 - base json fp: +0.000 [-0.375, 0.312] p=1.0 holm=1 b/w=4/4
+  K kvq8 - base wall: +18.256 [3.444, 33.231] p=0.0354 holm=0.0354 b/w=10/6
+K JSON-tool recall pooled 0.375 [0.188, 0.562] seeds +/- 9 0
+K fp pooled tool 10 json 10 of 32 Counter({'backup-nfs': 20})
+C base {'n': 16, 'tool': 0.875, 'tool_fp': 7, 'full': 14, 'zero': 2, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 7, 'limit': 0, 'rep': 18, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 3, 'wall': 173, 'overlap': 0}
+C en-act {'n': 16, 'tool': 0.917, 'tool_fp': 7, 'full': 14, 'zero': 1, 'dup': 0, 'json_n': 16, 'json': 0.979, 'json_fp': 3, 'limit': 0, 'rep': 14, 'invalid': 1, 'cut': 0, 'fail': 0, 'stale': 8, 'wall': 167, 'overlap': 0}
+C t10 {'n': 16, 'tool': 0.75, 'tool_fp': 5, 'full': 12, 'zero': 4, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 3, 'limit': 2, 'rep': 27, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 4, 'wall': 175, 'overlap': 0}
+C think {'n': 16, 'tool': 0.875, 'tool_fp': 5, 'full': 14, 'zero': 2, 'dup': 0, 'json_n': 16, 'json': 1.0, 'json_fp': 4, 'limit': 0, 'rep': 6, 'invalid': 0, 'cut': 0, 'fail': 0, 'stale': 1, 'wall': 216, 'overlap': 0}
+  C en-act - base tool recall: +0.042 [-0.167, 0.25] p=1.0 holm=1 b/w=2/2
+  C t10 - base tool recall: -0.125 [-0.438, 0.188] p=0.6875 holm=1 b/w=2/4
+  C think - base tool recall: +0.000 [-0.25, 0.25] p=1.0 holm=1 b/w=2/2
+  C en-act - base tool fp: +0.000 [-0.375, 0.375] p=1.0 holm=1 b/w=5/5
+  C t10 - base tool fp: -0.125 [-0.562, 0.312] p=0.7744 holm=1 b/w=5/7
+  C think - base tool fp: -0.125 [-0.438, 0.188] p=0.7266 holm=1 b/w=3/5
+  C en-act - base json recall: -0.021 [-0.062, 0.0] p=1.0 holm=1 b/w=0/1
+  C t10 - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  C think - base json recall: +0.000 [0.0, 0.0] p=1.0 holm=1 b/w=0/0
+  C en-act - base json fp: -0.250 [-0.5, 0.0] p=0.2188 holm=0.6564 b/w=1/5
+  C t10 - base json fp: -0.250 [-0.625, 0.125] p=0.3438 holm=0.6876 b/w=3/7
+  C think - base json fp: -0.188 [-0.5, 0.125] p=0.4531 holm=0.6876 b/w=2/5
+  C en-act - base wall: -4.212 [-18.381, 9.256] p=0.5752 holm=1 b/w=8/8
+  C t10 - base wall: +1.719 [-11.95, 14.744] p=0.8107 holm=1 b/w=8/8
+  C think - base wall: +40.075 [25.85, 54.631] p=0.0002 holm=0.0006 b/w=14/2
+C JSON-tool recall pooled 0.141 [0.078, 0.203] seeds +/- 9 0
+C fp pooled tool 24 json 17 of 64 Counter({'backup-nfs': 39, 'ct-a': 2})
+
+== analyze_runtime.py
+mtp0             wall  1006.5 prefill  505.6 (122649 tok, 243/s) gen  498.1 (6977 tok, 14.0/s) acc 0.00 same_as_ref 19/33 vram 3205 cache_n 296023
+mtp1             wall   957.1 prefill  578.4 (131750 tok, 228/s) gen  347.3 (7065 tok, 20.3/s) acc 0.91 same_as_ref 17/33 vram 3501 cache_n 286922
+mtp2             wall   893.8 prefill  585.4 (133283 tok, 228/s) gen  278.7 (6917 tok, 24.8/s) acc 0.85 same_as_ref 33/33 vram 3551 cache_n 285389
+mtp3             wall   825.6 prefill  544.0 (122649 tok, 225/s) gen  278.1 (6863 tok, 24.7/s) acc 0.78 same_as_ref 16/33 vram 3601 cache_n 296023
+mtp4             wall   839.1 prefill  544.5 (122649 tok, 225/s) gen  292.7 (7158 tok, 24.5/s) acc 0.73 same_as_ref 16/33 vram 3651 cache_n 296023
+mtp2-postreboot  wall   831.4 prefill  545.1 (122684 tok, 225/s) gen  282.7 (6917 tok, 24.5/s) acc 0.85 same_as_ref 29/33 vram 3551 cache_n 295988
+mtp2-ub512       wall   840.1 prefill  547.1 (122684 tok, 224/s) gen  290.6 (7143 tok, 24.6/s) acc 0.85 same_as_ref 24/33 vram 3635 cache_n 295988
+mtp2 vs mtp0 gen speed ratio per conversation [1.88, 1.75, 1.79, 1.74] wall ratio [0.9, 0.77, 1.04, 0.82]
+mtp3 vs mtp2 gen speed ratio per conversation [1.03, 0.98, 0.99, 1.0] wall ratio [0.99, 1.08, 0.78, 0.92]
+mtp4 vs mtp2 gen speed ratio per conversation [1.06, 0.97, 0.99, 0.97] wall ratio [0.99, 1.01, 0.77, 1.07]
+mtp1 vs mtp2 gen speed ratio per conversation [0.81, 0.83, 0.81, 0.83] wall ratio [1.04, 1.11, 0.85, 1.37]
+mtp2-ub512 vs mtp2-postreboot gen speed ratio per conversation [0.98, 0.98, 1.04, 1.0] wall ratio [1.01, 1.07, 0.98, 0.99]
+mtp2-postreboot vs mtp2 gen speed ratio per conversation [1.0, 0.99, 0.96, 1.0] wall ratio [1.0, 1.0, 0.79, 1.01]
+
+== analyze_time.py
+{'pm': 16012, 'gm': 13398, 'w': 29521, 'pn': 3699461, 'cn': 12325270, 'gn': 324304} share prefill 0.54 gen 0.45
+first 144 prompt_n med 10603.0 cache_n med 0.0 prefill s med 43.0 gen s med 7.7 prefill total 6186 gen total 1303 zero-cache 144 full-reprefill>5000 144
+later 992 prompt_n med 236.0 cache_n med 12190.0 prefill s med 1.4 gen s med 6.4 prefill total 9578 gen total 9980 zero-cache 145 full-reprefill>5000 145
+json 144 prompt_n med 254.0 cache_n med 12486.0 prefill s med 1.7 gen s med 13.3 prefill total 248 gen total 2115 zero-cache 0 full-reprefill>5000 0
+runs 144 per run: first prefill 43.0 later prefill 66.5 gen 93.0 json 16.5
